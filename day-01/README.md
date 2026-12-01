@@ -22,7 +22,7 @@
 
 ### 1.2. `venv` truyền thống
 - Thư viện tích hợp sẵn của Python từ bản 3.3+.
-- 📖 **Tài liệu hướng dẫn chi tiết từng bước:** [01-python-venv.md](file:///d:/AIE-Reskill/day-01/01-python-venv.md)
+- **Tài liệu hướng dẫn chi tiết từng bước:** [01-python-venv.md](file:///d:/Learning/AIE-Reskill/day-01/01-python-venv.md)
 ```bash
 # Tạo virtual environment
 python -m venv .venv
@@ -37,7 +37,7 @@ source .venv/bin/activate
 
 ### 1.3. `uv` – Chuẩn công nghệ hiện đại (Astral)
 `uv` là công cụ quản lý package và project Python thế hệ mới được viết bằng **Rust**, nhanh hơn `pip` từ 10 đến 100 lần. `uv` thay thế toàn diện cả `pip`, `pip-tools`, `poetry`, `virtualenv`.
-- 📖 **Tài liệu hướng dẫn chi tiết từng bước & Cheat Sheet:** [02-python-uv.md](file:///d:/AIE-Reskill/day-01/02-python-uv.md)
+- **Tài liệu hướng dẫn chi tiết từng bước & Cheat Sheet:** [02-python-uv.md](file:///d:/Learning/AIE-Reskill/day-01/02-python-uv.md)
 
 #### Lệnh cơ bản với `uv`:
 ```bash
@@ -64,9 +64,9 @@ uv run python main.py
 
 ## 2. Python Metaprogramming: Closure, Higher-order Function & Decorator
 
-- 📖 **Tài liệu tham khảo chuyên sâu:**
-  - [03-python-decorator.md](file:///D:/Study%20&%20Learning/AIE-Reskill/day-01/03-python-decorator.md) (Best practices, Context Managers, Closures, Decorators & AI Tool Calling)
-  - [04-python-higher-order-functions.md](file:///D:/Study%20&%20Learning/AIE-Reskill/day-01/04-python-higher-order-functions.md) (Higher-Order Functions: map, filter, reduce, custom pipelines & Agent Router)
+- **Tài liệu tham khảo chuyên sâu:**
+  - [03-python-decorator.md](file:///d:/Learning/AIE-Reskill/day-01/03-python-decorator.md) (Best practices, Context Managers, Closures, Decorators & AI Tool Calling)
+  - [04-python-higher-order-functions.md](file:///d:/Learning/AIE-Reskill/day-01/04-python-higher-order-functions.md) (Higher-Order Functions: map, filter, reduce, custom pipelines & Agent Router)
 
 Trong các framework Agentic (LangGraph, Agno, CrewAI, Autogen), metaprogramming được ứng dụng liên tục để:
 - Đăng ký công cụ (Tool Registry qua `@tool`).
@@ -208,7 +208,7 @@ schema = ToolCallRequest.model_json_schema()
 
 ## 4. Python Event Loop & Async Programming (`asyncio`, `httpx`)
 
-- 📖 **Tài liệu tham khảo chuyên sâu & thực hành:** [05-python-event-loop-async.md](file:///D:/Study%20&%20Learning/AIE-Reskill/day-01/05-python-event-loop-async.md) (Event Loop, TaskGroup, Semaphore throttling, httpx, Streaming tokens)
+- **Tài liệu tham khảo chuyên sâu & thực hành:** [05-python-event-loop-async.md](file:///d:/Learning/AIE-Reskill/day-01/05-python-event-loop-async.md) (Event Loop, TaskGroup, Semaphore throttling, httpx, Streaming tokens)
 
 ### 4.1. Kiến trúc Concurrency trong Python: I/O-bound vs CPU-bound
 Trong hệ thống AI/Agent:

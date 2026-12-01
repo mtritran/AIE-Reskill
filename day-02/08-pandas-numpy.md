@@ -34,7 +34,7 @@ pip install numpy pandas pyarrow
 ### 2.1. Khởi tạo mảng & Thuộc tính cơ bản
 ```python
 import numpy as np
-V
+
 # Tạo vector embedding giả lập (1x4 chiều)
 emb1 = np.array([0.15, 0.85, 0.32, 0.05], dtype=np.float32)
 emb2 = np.array([0.12, 0.88, 0.30, 0.08], dtype=np.float32)
@@ -182,7 +182,7 @@ Khi xử lý hàng triệu dòng văn bản hoặc embeddings:
 | **List Comprehension** | **~3x – 5x chậm hơn** | Xử lý logic phức tạp nhẹ |
 | **`df.apply(lambda)`** | **~10x – 20x chậm hơn** | Khi không có hàm vector hóa tương đương |
 | **`df.itertuples()`** | **~20x – 50x chậm hơn** | Cần duyệt từng dòng nhưng vẫn muốn giữ tốc độ vừa phải |
-| **`df.iterrows()`** | **~200x chậm hơn (Rất chậm)** | ❌ **Tuyệt đối không dùng** trên tập dữ liệu sản xuất! |
+| **`df.iterrows()`** | **~200x chậm hơn (Rất chậm)** | **Tuyệt đối không dùng** trên tập dữ liệu sản xuất! |
 
 ---
 
