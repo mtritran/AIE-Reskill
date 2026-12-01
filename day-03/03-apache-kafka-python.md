@@ -75,9 +75,9 @@ producer = Producer(conf)
 def delivery_report(err, msg):
     """Callback được gọi khi broker xác nhận đã nhận tin nhắn thành công hay lỗi."""
     if err is not None:
-        print(f"❌ Gửi tin nhắn thất bại: {err}")
+        print(f"[ERROR] Gửi tin nhắn thất bại: {err}")
     else:
-        print(f"✅ Gửi thành công tới topic '{msg.topic()}' [Partition {msg.partition()}] tại offset {msg.offset()}")
+        print(f"[OK] Gửi thành công tới topic '{msg.topic()}' [Partition {msg.partition()}] tại offset {msg.offset()}")
 
 def send_task(topic: str, user_id: str, task_data: dict):
     # Chuẩn hóa payload sang chuỗi JSON bytes
@@ -126,7 +126,7 @@ consumer = Consumer(conf)
 topic = "ai-rag-tasks"
 consumer.subscribe([topic])
 
-print(f"🚀 Worker đã kích hoạt! Đang lắng nghe topic '{topic}'...")
+print(f"[INFO] Worker đã kích hoạt! Đang lắng nghe topic '{topic}'...")
 
 try:
     while True:
@@ -146,12 +146,12 @@ try:
         key = msg.key().decode('utf-8') if msg.key() else None
         data = json.loads(msg.value().decode('utf-8'))
         
-        print(f"\n📩 [Nhận Event mới] Key: {key} | Offset: {msg.offset()}")
-        print(f"👉 Đang xử lý job: {data['job_id']} cho file '{data['doc_path']}'...")
+        print(f"\n[EVENT] Key: {key} | Offset: {msg.offset()}")
+        print(f"-> Đang xử lý job: {data['job_id']} cho file '{data['doc_path']}'...")
         
         # Giả lập thời gian bóc tách PDF và tạo Vector Embeddings
         time.sleep(2.0)
-        print(f"✅ Hoàn thành nhúng vector cho job {data['job_id']}!")
+        print(f"[OK] Hoàn thành nhúng vector cho job {data['job_id']}!")
 
 except KeyboardInterrupt:
     print("\nĐang dừng Worker an toàn...")

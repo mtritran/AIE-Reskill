@@ -9,10 +9,10 @@
 
 | Bài | Tên tài liệu | Trọng tâm kiến thức |
 | :---: | :--- | :--- |
-| **01** | [01-event-driven-architecture.md](file:///D:/Study%20&%20Learning/AIE-Reskill/day-03/01-event-driven-architecture.md) | Kiến trúc hướng sự kiện (EDA), so sánh với Request-Response đồng bộ, decoupling hệ thống AI |
-| **02** | [02-introduction-apache-kafka.md](file:///D:/Study%20&%20Learning/AIE-Reskill/day-03/02-introduction-apache-kafka.md) | Tổng quan Apache Kafka: Broker, Topic, Partition, Consumer Group, Stream vs Batch processing |
-| **03** | [03-apache-kafka-python.md](file:///D:/Study%20&%20Learning/AIE-Reskill/day-03/03-apache-kafka-python.md) | Thực hành Kafka với Python (`confluent-kafka`): Xây dựng Producer & Consumer cho AI Ingestion Queue |
-| **04** | [04-dependency-injection-ioc.md](file:///D:/Study%20&%20Learning/AIE-Reskill/day-03/04-dependency-injection-ioc.md) | Dependency Injection & Inversion of Control: Thiết kế module linh hoạt, hoán đổi LLM Provider / Vector DB |
+| **01** | [01-event-driven-architecture.md](file:///d:/Learning/AIE-Reskill/day-03/01-event-driven-architecture.md) | Kiến trúc hướng sự kiện (EDA), so sánh với Request-Response đồng bộ, decoupling hệ thống AI |
+| **02** | [02-introduction-apache-kafka.md](file:///d:/Learning/AIE-Reskill/day-03/02-introduction-apache-kafka.md) | Tổng quan Apache Kafka: Broker, Topic, Partition, Consumer Group, Stream vs Batch processing |
+| **03** | [03-apache-kafka-python.md](file:///d:/Learning/AIE-Reskill/day-03/03-apache-kafka-python.md) | Thực hành Kafka với Python (`confluent-kafka`): Xây dựng Producer & Consumer cho AI Ingestion Queue |
+| **04** | [04-dependency-injection-ioc.md](file:///d:/Learning/AIE-Reskill/day-03/04-dependency-injection-ioc.md) | Dependency Injection & Inversion of Control: Thiết kế module linh hoạt, hoán đổi LLM Provider / Vector DB |
 
 ---
 

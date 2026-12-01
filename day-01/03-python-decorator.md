@@ -29,12 +29,12 @@ Khi xây dựng AI Agent (bằng LangChain, LangGraph, LlamaIndex, OpenAI SDK...
 - **Nếu docstring chi tiết:** AI tự động hiểu ngữ cảnh và trích xuất đúng thông tin từ câu hỏi của người dùng để điền vào tham số.
 
 ```python
-# ❌ Docstring tệ -> AI rất dễ đoán sai hoặc truyền sai định dạng ngày
+# [BAD] Docstring tệ -> AI rất dễ đoán sai hoặc truyền sai định dạng ngày
 def get_weather(city: str, date: str):
     """Lấy thời tiết."""
     ...
 
-# ✅ Docstring chuẩn AI Engineering -> AI hiểu chính xác phải làm gì
+# [GOOD] Docstring chuẩn AI Engineering -> AI hiểu chính xác phải làm gì
 def get_weather(city: str, date: str) -> dict:
     """Tra cứu dự báo thời tiết cho một thành phố vào một ngày cụ thể.
     Chỉ sử dụng công cụ này khi người dùng hỏi về thời tiết trong tương lai gần (tối đa 7 ngày).
@@ -88,9 +88,9 @@ Python không hoàn toàn là *Pass by Value* cũng không hẳn là *Pass by Re
 
 ---
 
-### 1.3. Cạm bẫy kinh điển: Default Argument là Mutable Object ⚠️
+### 1.3. Cạm bẫy kinh điển: Default Argument là Mutable Object
 
-#### ❌ Sai lầm phổ biến:
+#### Sai lầm phổ biến:
 ```python
 def log_agent_step(step_name: str, history: list = []):  # NGUY HIỂM!
     history.append(step_name)
@@ -101,7 +101,7 @@ print(log_agent_step("Step 2"))  # Output: ['Step 1', 'Step 2'] <-- Bị dính d
 ```
 *Lý do:* Giá trị mặc định của hàm được khởi tạo **chỉ 1 lần duy nhất** tại thời điểm Python định nghĩa hàm (function definition time), chứ không phải mỗi lần gọi hàm.
 
-####  Cách viết chuẩn (Best Practice):
+#### Cách viết chuẩn (Best Practice):
 ```python
 def log_agent_step(step_name: str, history: list | None = None) -> list:
     if history is None:
@@ -236,7 +236,7 @@ greet()
 
 ## Phần 4: Kỹ thuật Decorator nâng cao & Ứng dụng trong AI Agent
 
-### 4.1. Vấn đề mất Metadata và giải pháp `@functools.wraps` ⚠️
+### 4.1. Vấn đề mất Metadata và giải pháp `@functools.wraps`
 
 Khi bọc hàm bằng wrapper, tên hàm (`__name__`) và tài liệu (`__doc__`) sẽ bị biến thành của `wrapper`. Điều này sẽ làm **hỏng các framework AI** vốn đọc `__name__` và `__doc__` để đăng ký tool.
 
@@ -309,9 +309,9 @@ def retry_api_call(max_retries: int = 3, initial_delay: float = 1.0, backoff_fac
                 except Exception as e:
                     retries += 1
                     if retries > max_retries:
-                        print(f"❌ [Retry] Đã thử {max_retries} lần nhưng thất bại. Báo lỗi ra ngoài!")
+                        print(f"[ERROR] Đã thử {max_retries} lần nhưng thất bại. Báo lỗi ra ngoài!")
                         raise e
-                    print(f"⚠️ [Retry] Gặp lỗi '{e}'. Đang thử lại lần {retries}/{max_retries} sau {delay:.1f}s...")
+                    print(f"[RETRY] Gặp lỗi '{e}'. Đang thử lại lần {retries}/{max_retries} sau {delay:.1f}s...")
                     time.sleep(delay)
                     delay *= backoff_factor
         return wrapper
@@ -373,7 +373,7 @@ def check_balance(account_id: str) -> str:
     return f"Số dư của {account_id} là 50,000,000 VND"
 
 # --- Giả lập Agent tìm và gọi tool ---
-print(" Danh sách Tool Agent đã nhận diện:")
+print("Danh sách Tool Agent đã nhận diện:")
 for t_name, t_info in TOOL_REGISTRY.items():
     print(f"- Tool: '{t_name}' | Mô tả: {t_info['description']}")
 

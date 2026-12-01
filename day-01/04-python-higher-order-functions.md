@@ -163,7 +163,7 @@ def create_agent_router(routes: dict[str, Callable[[str], str]]):
     def route_query(intent: str, query: str) -> str:
         handler = routes.get(intent)
         if not handler:
-            return f"❌ Xin lỗi, hệ thống chưa hỗ trợ intent '{intent}'"
+            return f"[ERROR] Hệ thống chưa hỗ trợ intent '{intent}'"
         return handler(query)
     return route_query
 

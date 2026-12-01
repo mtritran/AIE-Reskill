@@ -24,7 +24,8 @@ Nhưng trong **Agentic AI**:
 - Gọi Vector Database (tìm kiếm Top-K): Mất **50ms – 200ms**.
 - Agent thực thi vòng lặp ReAct (gọi 3 tools liên tiếp): Mất **5 – 30 giây**.
 
-> ⚠️ **Nếu dùng code đồng bộ (Sync - như thư viện `requests`):**  
+> [!WARNING]
+> **Nếu dùng code đồng bộ (Sync - như thư viện `requests`):**  
 > Toàn bộ tiến trình (thread) của server bị treo cứng (blocked) trong suốt 10 giây chờ LLM phản hồi. Chỉ cần 10 người dùng gọi API cùng lúc, server của bạn sẽ cạn kiệt tài nguyên và sập!  
 >  
 > **Với Asynchronous I/O (`asyncio`):**  

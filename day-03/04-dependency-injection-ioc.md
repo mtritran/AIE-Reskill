@@ -17,7 +17,7 @@
 
 ## 1. Vấn đề của Khớp nối chặt (Tight Coupling)
 
-### ❌ Anti-pattern: Hardcode Dependency trực tiếp bên trong class
+### Anti-pattern: Hardcode Dependency trực tiếp bên trong class
 ```python
 import openai
 
@@ -113,7 +113,7 @@ print(cheap_agent.answer_question("Làm sao đổi mật khẩu?"))
 # Chạy Unit Test kiểm tra logic của Agent mà không tốn tiền API
 test_agent = CustomerSupportAgent(llm=MockLLMService())
 assert test_agent.answer_question("Test") == "Mocked Answer: Mọi thứ hoạt động bình thường!"
-print("✅ Test Passed thành công!")
+print("[PASS] Test Passed thành công!")
 ```
 
 ---

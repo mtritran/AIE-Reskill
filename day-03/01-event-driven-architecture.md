@@ -79,19 +79,19 @@ async def api_producer():
             event_type="PROMPT_RECEIVED",
             payload={"task_id": f"task_{i}", "prompt": f"Viết báo cáo tài chính {i}"}
         )
-        print(f"📤 [API Producer] Đã đẩy event: {event.payload['task_id']}")
+        print(f"[API Producer] Đã đẩy event: {event.payload['task_id']}")
         await event_bus.put(event)
 
 # Consumer: Xử lý sự kiện chạy ngầm (Background Worker)
 async def agent_consumer(worker_id: int):
     while True:
         event = await event_bus.get()
-        print(f"⚙️ [Worker {worker_id}] Đang xử lý {event.event_type} cho {event.payload['task_id']}...")
+        print(f"[Worker {worker_id}] Đang xử lý {event.event_type} cho {event.payload['task_id']}...")
         
         # Giả lập thời gian suy luận của LLM (2 giây)
         await asyncio.sleep(2.0)
         
-        print(f"✅ [Worker {worker_id}] Hoàn thành {event.payload['task_id']}")
+        print(f"[Worker {worker_id}] Hoàn thành {event.payload['task_id']}")
         event_bus.task_done()
 
 async def main():

@@ -41,7 +41,7 @@ def extract_pdf_info(pdf_path: str):
     # Metadata tài liệu
     meta = reader.metadata
     
-    print(f"📄 Thông tin tài liệu: {pdf_path}")
+    print(f"Thông tin tài liệu: {pdf_path}")
     print(f"- Số trang: {total_pages}")
     if meta:
         print(f"- Tiêu đề: {meta.title}")
@@ -113,7 +113,7 @@ def rotate_pdf_pages(input_path: str, output_path: str):
 
     with open(output_path, "wb") as f:
         writer.write(f)
-    print(f"✅ Đã lưu file đã xoay trang tại: {output_path}")
+    print(f"[OK] Đã lưu file đã xoay trang tại: {output_path}")
 ```
 
 ---
@@ -137,7 +137,7 @@ def merge_multiple_pdfs(pdf_list: list[str], output_path: str):
         merger.write(f)
         
     merger.close()
-    print(f"✅ Đã ghép thành công: {output_path}")
+    print(f"[OK] Đã ghép thành công: {output_path}")
 
 # merge_multiple_pdfs(["cover.pdf", "chapter1.pdf", "chapter2.pdf"], "complete_book.pdf")
 ```
@@ -162,7 +162,7 @@ def split_pdf_pages(input_path: str, output_prefix: str):
         with open(output_filename, "wb") as f:
             writer.write(f)
             
-    print(f"✅ Đã tách {len(reader.pages)} trang thành các file riêng biệt.")
+    print(f"[OK] Đã tách {len(reader.pages)} trang thành các file riêng biệt.")
 
 # split_pdf_pages("report.pdf", "output/report")
 ```
@@ -188,7 +188,7 @@ def apply_watermark(input_pdf: str, watermark_pdf: str, output_pdf: str):
 
     with open(output_pdf, "wb") as f:
         writer.write(f)
-    print(f"✅ Đã đóng dấu watermark thành công: {output_pdf}")
+    print(f"[OK] Đã đóng dấu watermark thành công: {output_pdf}")
 ```
 
 ---
@@ -213,7 +213,7 @@ def encrypt_pdf(input_path: str, output_path: str, password: str):
 
     with open(output_path, "wb") as f:
         writer.write(f)
-    print(f"🔒 Đã mã hóa file với mật khẩu bảo vệ: {output_path}")
+    print(f"[OK] Đã mã hóa file với mật khẩu bảo vệ: {output_path}")
 
 # Mở file đã mã hóa:
 def read_encrypted_pdf(encrypted_path: str, password: str):
